@@ -38,8 +38,12 @@ def solve_batch(data):
 def bfs(g, w, start, target):
     # BFS layer by layer; visited cells are overwritten with '#' in the
     # mutable padded grid, so no separate visited/dist arrays are needed.
-    g[start] = WALL
+    # Hot-loop bindings are localized: attribute/global lookups per cell
+    # would dominate on the largest tests.
+    wall = WALL
+    g[start] = wall
     q = [start]
+    append = q.append
     head = 0
     d = 0
     while head < len(q):
@@ -49,29 +53,29 @@ def bfs(g, w, start, target):
             i = q[head]
             head += 1
             n = i - 1
-            if g[n] != WALL:
+            if g[n] != wall:
                 if n == target:
                     return d
-                g[n] = WALL
-                q.append(n)
+                g[n] = wall
+                append(n)
             n = i + 1
-            if g[n] != WALL:
+            if g[n] != wall:
                 if n == target:
                     return d
-                g[n] = WALL
-                q.append(n)
+                g[n] = wall
+                append(n)
             n = i - w
-            if g[n] != WALL:
+            if g[n] != wall:
                 if n == target:
                     return d
-                g[n] = WALL
-                q.append(n)
+                g[n] = wall
+                append(n)
             n = i + w
-            if g[n] != WALL:
+            if g[n] != wall:
                 if n == target:
                     return d
-                g[n] = WALL
-                q.append(n)
+                g[n] = wall
+                append(n)
     return -1
 
 
